@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>С 8 Марта, дорогие коллеги!</title>
+  <!-- Подключаем красивый шрифт Playfair Display и гуманистический Montserrat -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(145deg, #fce4e8 0%, #f9d6d9 40%, #fce4e8 100%);
+      font-family: 'Montserrat', sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Анимированные цветы на фоне (очень деликатно) */
+    .floating-petal {
+      position: absolute;
+      background: rgba(255, 240, 245, 0.25);
+      border-radius: 80% 20% 70% 30% / 30% 60% 40% 70%;
+      width: 60px;
+      height: 60px;
+      transform: rotate(45deg);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .petal-1 { top: 5%; left: 3%; animation: float 18s infinite ease-in-out; }
+    .petal-2 { bottom: 8%; right: 2%; width: 100px; height: 100px; background: rgba(253, 227, 233, 0.4); animation: float 22s infinite reverse; }
+    .petal-3 { top: 20%; right: 10%; width: 45px; height: 45px; background: rgba(251, 206, 216, 0.35); animation: float 14s infinite alternate; }
+    .petal-4 { bottom: 15%; left: 8%; width: 130px; height: 130px; background: rgba(255, 218, 226, 0.3); animation: float 25s infinite; }
+
+    @keyframes float {
+      0% { transform: rotate(45deg) translateY(0px) translateX(0px); }
+      50% { transform: rotate(55deg) translateY(-20px) translateX(15px); }
+      100% { transform: rotate(45deg) translateY(0px) translateX(0px); }
+    }
+
+    /* Главная карточка */
+    .card {
+      position: relative;
+      z-index: 10;
+      max-width: 880px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.7);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-radius: 48px 48px 40px 40px;
+      box-shadow: 0 30px 50px rgba(180, 100, 120, 0.25), 0 10px 25px rgba(0,0,0,0.1);
+      padding: 40px 40px 50px;
+      border: 2px solid rgba(255, 255, 255, 0.5);
+      transition: box-shadow 0.4s;
+    }
+
+    .card:hover {
+      box-shadow: 0 40px 60px rgba(200, 110, 140, 0.35);
+    }
+
+    /* Шапка с вензелями */
+    .title-section {
+      text-align: center;
+      margin-bottom: 30px;
+      position: relative;
+    }
+
+    .title-section h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 3.2rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #aa4b5e, #c15f72, #d86b81);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      letter-spacing: 1px;
+      margin-bottom: 10px;
+      text-shadow: 0 5px 15px rgba(220, 120, 140, 0.25);
+      animation: gentleGlow 3s infinite alternate;
+    }
+
+    @keyframes gentleGlow {
+      0% { filter: drop-shadow(0 5px 12px rgba(200, 100, 130, 0.2)); }
+      100% { filter: drop-shadow(0 10px 22px rgba(210, 110, 150, 0.5)); }
+    }
+
+    .title-section .subhead {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 300;
+      font-size: 1.2rem;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: #8f5a65;
+      background: rgba(255,255,240,0.5);
+      display: inline-block;
+      padding: 5px 22px;
+      border-radius: 60px;
+      backdrop-filter: blur(2px);
+      margin-top: 5px;
+    }
+
+    /* Контейнер фото */
+    .photo-frame {
+      margin: 35px 0 30px;
+      border-radius: 36px;
+      overflow: hidden;
+      box-shadow: 0 20px 30px -8px rgba(140, 70, 90, 0.5);
+      border: 5px solid #fff9fb;
+      transform: rotate(0.5deg);
+      transition: all 0.3s ease;
+    }
+
+    .photo-frame:hover {
+      transform: rotate(0deg) scale(1.01);
+      box-shadow: 0 30px 40px -5px #b36b7c;
+    }
+
+    .photo-frame img {
+      display: block;
+      width: 100%;
+      height: auto;
+      object-fit: cover;
+      transition: transform 0.7s;
+    }
+
+    .photo-frame:hover img {
+      transform: scale(1.02);
+    }
+
+    /* Поздравление и пожелания */
+    .message {
+      text-align: center;
+      margin: 20px 0 30px;
+      padding: 20px 25px;
+      background: rgba(255, 245, 248, 0.7);
+      border-radius: 60px 60px 60px 12px;
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,0.7), 0 8px 20px rgba(200,120,130,0.15);
+    }
+
+    .greeting {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: #972b44;
+      margin-bottom: 12px;
+      line-height: 1.2;
+    }
+
+    .greeting span {
+      display: inline-block;
+      animation: petalWave 2s infinite;
+    }
+
+    @keyframes petalWave {
+      0%, 100% { transform: rotate(0deg); }
+      25% { transform: rotate(8deg) scale(1.05); }
+      75% { transform: rotate(-6deg) scale(1.02); }
+    }
+
+    .wishes-text {
+      font-size: 1.2rem;
+      line-height: 1.7;
+      color: #3f2c31;
+      font-weight: 400;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .wishes-text p {
+      margin: 15px 0;
+    }
+
+    .wishes-text i {
+      color: #b94e5c;
+      font-style: italic;
+      font-weight: 300;
+    }
+
+    /* Подпись от всей мужской команды одной строкой */
+    .signature-line {
+      text-align: center;
+      font-size: 1.3rem;
+      font-weight: 400;
+      color: #572e38;
+      margin: 30px 0 10px;
+      padding: 12px 0;
+      border-top: 2px dashed #edb8c2;
+      border-bottom: 2px dashed #edb8c2;
+      background: rgba(255, 240, 245, 0.3);
+      letter-spacing: 1px;
+    }
+
+    .signature-line .heart {
+      color: #c1435a;
+      display: inline-block;
+      animation: heartbeat 1.7s infinite;
+      margin: 0 5px;
+    }
+
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); }
+      30% { transform: scale(1.2); }
+      50% { transform: scale(1.1); }
+    }
+
+    .footer-note {
+      text-align: center;
+      font-size: 1rem;
+      color: #7d505a;
+      margin-top: 25px;
+      font-weight: 300;
+    }
+
+    /* маленькие цветочки */
+    .tiny-flower {
+      position: absolute;
+      font-size: 1.5rem;
+      opacity: 0.5;
+      animation: spinSlow 16s infinite linear;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    @keyframes spinSlow {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .flower-1 { top: 12%; left: 5%; animation-duration: 20s; }
+    .flower-2 { bottom: 12%; right: 3%; animation-duration: 25s; font-size: 2rem; opacity: 0.4; }
+
+    /* Адаптация под мобильные */
+    @media (max-width: 680px) {
+      .card { padding: 25px; }
+      .title-section h1 { font-size: 2.5rem; }
+      .greeting { font-size: 1.6rem; }
+      .wishes-text { font-size: 1rem; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Декоративные лепестки фона -->
+  <div class="floating-petal petal-1"></div>
+  <div class="floating-petal petal-2"></div>
+  <div class="floating-petal petal-3"></div>
+  <div class="floating-petal petal-4"></div>
+  
+  <div class="tiny-flower flower-1">🌸</div>
+  <div class="tiny-flower flower-2">🌷</div>
+
+  <!-- Основная открытка -->
+  <main class="card">
+    <div class="title-section">
+      <h1>С 8 Марта!</h1>
+      <div class="subhead">Дорогие наши дамы </div>
+    </div>
+
+    <!-- ВАЖНО: здесь вы вставите своё фото (замените src) 
+         Для примера стоит яркая картинка-заполнитель -->
+    <div class="photo-frame">
+      <!-- ЗАМЕНИТЕ ЭТОТ ССЫЛКА НА РЕАЛЬНОЕ ФОТО с коллегами-мужчинами -->
+      <img src="nasha-komanda.jpg" alt="Наша команда" id="teamPhoto"> 
+    </div>
+
+    <!-- Текст с анимацией и нежными пожеланиями (обновлен по вашему запросу) -->
+    <div class="message">
+      <div class="greeting">
+        <span>🌷</span> Прекрасные дамы! <span>🌷</span>
+      </div>
+      <div class="wishes-text">
+        <p>Вы делаете наш коллектив светлее,<br>а рабочие дни — теплее и радостнее.</p>
+        <p>Желаем вам бесконечного вдохновения,<br>🌸 весеннего цветения, улыбок и счастья!</p>
+        <p>Пусть каждый день будет наполнен комплиментами,<br>цветами и приятными сюрпризами.</p>
+      </div>
+    </div>
+
+    <!-- Лаконичная подпись от мужской команды (без имен и иконок) -->
+    <div class="signature-line">
+      <span class="heart">❤️</span> С уважением и восхищением, ваши коллеги <span class="heart">❤️</span>
+    </div>
+
+    <div class="footer-note">
+      8 марта 2026
+    </div>
+  </main>
+
+  <!-- Небольшой скрипт для оживления и подстраховки фото -->
+  <script>
+    (function() {
+      // Эффект плавного появления всего сразу
+      document.querySelector('.card').style.opacity = '0';
+      window.addEventListener('load', function() {
+        document.querySelector('.card').style.transition = 'opacity 1.5s ease';
+        document.querySelector('.card').style.opacity = '1';
+      });
+
+      // Подсказка для вставки реального фото
+      const photo = document.getElementById('teamPhoto');
+      photo.addEventListener('error', function() {
+        console.log('Если ваше фото не загрузилось, укажите правильный путь в src атрибуте img.');
+        // устанавливаем запасной вариант с текстом
+        photo.src = 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 440" width="880" height="440"><rect width="880" height="440" fill="%23f9d6d9"/><text x="50%" y="50%" font-family="Montserrat" font-size="28" fill="%23972b44" text-anchor="middle" dy=".3em">Вставьте фото коллектива ✨</text></svg>';
+      });
+
+      // Небольшая анимация заголовка при клике
+      const title = document.querySelector('.title-section h1');
+      title.addEventListener('click', () => {
+        title.style.animation = 'none';
+        title.offsetHeight; 
+        title.style.animation = 'gentleGlow 2s infinite alternate, shake 0.4s';
+        setTimeout(() => {
+          title.style.animation = 'gentleGlow 2s infinite alternate';
+        }, 400);
+      });
+
+      // добавим ключи для микро-тряски
+      const styleSheet = document.createElement("style");
+      styleSheet.textContent = `
+        @keyframes shake {
+          0% { transform: translateX(0); }
+          20% { transform: translateX(-5px) rotate(-2deg); }
+          40% { transform: translateX(5px) rotate(2deg); }
+          60% { transform: translateX(-3px) rotate(-1deg); }
+          80% { transform: translateX(3px) rotate(1deg); }
+          100% { transform: translateX(0); }
+        }
+      `;
+      document.head.appendChild(styleSheet);
+    })();
+  </script>
+</body>
+</html>
